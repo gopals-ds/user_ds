@@ -2,7 +2,8 @@
 // All 5 CRUD operations using parameterised MySQL queries.
 // Plain Query Params — no special syntax needed in Postman.
 
-const { pool }                            = require('../config/db');
+const { getPool }                         = require('../config/db');
+const pool = { query: (...a) => getPool().query(...a) };
 const { buildListQuery, sanitizeUserPayload } = require('../utils/queryBuilder');
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
